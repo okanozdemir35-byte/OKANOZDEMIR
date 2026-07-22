@@ -1,0 +1,93 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast (Corporate Blue & Slate)",
+  "typography": {
+    "fonts_to_install": ["@fontsource/manrope", "@fontsource/ibm-plex-sans"],
+    "headings": {
+      "fontFamily": "Manrope, sans-serif",
+      "weights": ["600", "700"],
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "fontFamily": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "tracking": "tracking-normal"
+    },
+    "scale": {
+      "h1": "text-2xl sm:text-3xl lg:text-4xl",
+      "h2": "text-xl sm:text-2xl",
+      "h3": "text-lg sm:text-xl",
+      "h4": "text-base sm:text-lg text-slate-800",
+      "body": "text-sm text-slate-600",
+      "small": "text-xs text-slate-500 uppercase tracking-widest"
+    }
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#1E3A8A",
+      "hover": "#1E40AF",
+      "foreground": "#FFFFFF"
+    },
+    "neutral": {
+      "50": "#F8FAFC",
+      "100": "#F1F5F9",
+      "200": "#E2E8F0",
+      "300": "#CBD5E1",
+      "800": "#1E293B",
+      "900": "#0F172A"
+    },
+    "status": {
+      "success": { "DEFAULT": "#059669", "bg": "#D1FAE5", "text": "#065F46" },
+      "warning": { "DEFAULT": "#D97706", "bg": "#FEF3C7", "text": "#92400E" },
+      "danger": { "DEFAULT": "#DC2626", "bg": "#FEE2E2", "text": "#991B1B" }
+    },
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "border": "#E2E8F0"
+  },
+  "visual_enhancers": {
+    "shadows": "Minimal. Use shadow-sm for cards to give a slight lift, but mostly rely on 1px borders (border-slate-200) for separation.",
+    "borders": "rounded-md (6px) or rounded-lg (8px). Keep it sharp and corporate.",
+    "glassmorphism": "Avoid. Use solid #FFFFFF backgrounds for forms and tables to ensure maximum data readability.",
+    "print_css": "MANDATORY. Add robust @media print {} in index.css. Hide sidebar, header, footers. Remove shadows. Use solid 1px black borders for tables. Ensure page-break-inside: avoid for signature sections and criteria tables."
+  },
+  "layouts": {
+    "app_shell": "flex h-screen bg-slate-50. Fixed sidebar (w-64) with dark theme (bg-slate-900 text-white) or light theme (bg-white border-r). Main content area flex-1 overflow-auto.",
+    "dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 or gap-6. High density. KPI cards at the top, charts below.",
+    "evaluation_form": "Split view or step-by-step form. Left column: Personnel list with search/filter. Right column: Evaluation criteria list with 1-5 select/sliders. Sticky summary bar showing total weighted score.",
+    "print_card_layout": "A4 wrapper (max-w-[210mm] mx-auto bg-white p-8). Title, Employee Info Grid, Manager Criteria Table, HR Criteria Table, Final Score Block (Large, color-coded), Wet Signature block (3 columns: Employee, Manager, HR)."
+  },
+  "components": {
+    "required_shadcn": ["button", "input", "select", "table", "card", "dialog", "tabs", "badge", "form"],
+    "buttons": "Solid primary for Save/Submit. Outline for Cancel/Back. rounded-md.",
+    "tables": "Dense rows. text-sm. Hover effects (hover:bg-slate-50). border-b border-slate-200.",
+    "charts": "Recharts. BarChart for yearly comparison, PieChart for collar distribution. Use the defined status and primary colors for chart elements.",
+    "toast": "Sonner. Position: top-right."
+  },
+  "motion": {
+    "transitions": "Fast, functional micro-interactions. hover:bg, hover:border. No complex page entrance animations (keep it feeling like a fast tool)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text-slate-500 is used sparingly and only for non-critical info. Primary text should be slate-900 or slate-800.",
+    "data_testid": "MANDATORY. e.g., data-testid='login-button', data-testid='eval-score-input', data-testid='print-card-btn'."
+  },
+  "media": {
+    "icons_library": "@phosphor-icons/react",
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/29819299/pexels-photo-29819299.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Modern corporate office building. Use as the background for the right half of the split Login screen.",
+        "category": "login_background"
+      }
+    ]
+  },
+  "universal_guidelines_for_main_agent": [
+    "You are building a corporate HR tool. It must look trustworthy, clean, and data-dense.",
+    "DO NOT use generic `transition: all`. Use specific `transition-colors` or `transition-opacity`.",
+    "DO NOT center the app container.",
+    "DO NOT use transparent backgrounds for dropdowns or modals; they must be solid white with a border.",
+    "CRITICAL: The Performans Kartı (Performance Card) MUST have a dedicated Print CSS implementation. When the user clicks 'Yazdır', the printed A4 page should look like a formal document with wet signature areas.",
+    "Language is Turkish. Use 'Personel', 'Kriterler', 'Değerlendirme', 'Performans Kartı', 'Dashboard', vb.",
+    "Ensure the final score calculates live: (Manager Score * Manager Weight) + (HR Score * HR Weight). Highlight the score in Green (Success), Yellow (Warning), or Red (Danger)."
+  ]
+}
